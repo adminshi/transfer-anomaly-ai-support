@@ -1,0 +1,7 @@
+[
+  {"id": "D001", "transaction_id": "T1001", "user_id": "U001", "amount_cents": 50000},
+  {"id": "D003", "transaction_id": "T1003", "user_id": "U001", "amount_cents": 32000},
+  {"id": "D004", "transaction_id": "T1004", "user_id": "U001", "amount_cents": 32000},
+  {"id": "D005", "transaction_id": "T1005", "user_id": "U001", "amount_cents": 6000},
+  {"id": "D006", "transaction_id": "T2001", "user_id": "U002", "amount_cents": 50000}
+]

@@ -1,0 +1,12 @@
+{
+  "demo_date": "2026-11-30",
+  "users": ["U001", "U002"],
+  "transactions": [
+    {"id": "T1001", "user_id": "U001", "date": "2026-11-29", "amount_cents": 50000, "status": "处理中", "debited": true},
+    {"id": "T1002", "user_id": "U001", "date": "2026-11-29", "amount_cents": 80000, "status": "失败", "debited": false},
+    {"id": "T1003", "user_id": "U001", "date": "2026-11-28", "amount_cents": 32000, "status": "成功", "debited": true},
+    {"id": "T2001", "user_id": "U002", "date": "2026-11-29", "amount_cents": 50000, "status": "成功", "debited": true},
+    {"id": "T1004", "user_id": "U001", "date": "2026-11-28", "amount_cents": 32000, "status": "处理中", "debited": true},
+    {"id": "T1005", "user_id": "U001", "date": "2026-11-27", "amount_cents": 6000, "status": "失败", "debited": false}
+  ]
+}
