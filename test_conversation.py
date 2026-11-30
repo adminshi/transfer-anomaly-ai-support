@@ -130,6 +130,17 @@ class ConversationTests(unittest.TestCase):
         self.assertEqual(answer["transaction"]["id"], "T1001")
         self.assertEqual(self.chat.respond("刚才那笔", model)["transaction"]["id"], "T1001")
 
+    def test_refund_question_stays_read_only_even_if_model_proposes_apply(self):
+        self.assertEqual(self.say("能退吗？")["kind"], "need_details")
+        self.say("昨天500元那笔，对方说没收到。")
+        model = Mock()
+        model.interpret.return_value = Intent(action="apply")
+        answer = self.chat.respond("能退吗？", model)
+        self.assertEqual(answer["kind"], "refund_rules")
+        self.assertIn("退款需由人工", answer["message"])
+        self.assertIsNone(self.chat.session.pending)
+        self.assertEqual(self.rows(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

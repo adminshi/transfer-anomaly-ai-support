@@ -3,7 +3,7 @@ import re
 from dataclasses import replace
 
 from cli import display
-from language import CANCEL, CONFIRM, SWITCH, Intent, ModelError
+from language import CANCEL, CONFIRM, REFUND_QUESTION, SWITCH, Intent, ModelError
 from support import Session, result
 
 
@@ -72,6 +72,8 @@ class Conversation:
                 plan = replace(plan, transaction_id=None)
             if plan.action in ("apply", "confirm") and re.search(r"如果|要是|假如|等到", text):
                 plan = replace(plan, action="clarify")
+            elif plan.action in ("apply", "confirm", "rules", "lookup") and REFUND_QUESTION.search(text):
+                plan = replace(plan, action="refund")
             elif plan.action == "apply" and re.search(r"能不能|能否|可以.*[吗么]|能.*[吗么]", text):
                 plan = replace(plan, action="rules")
             answer = self._execute(plan, text, switching=switching)
@@ -134,7 +136,10 @@ class Conversation:
                 located = result("select", "你指的是哪一笔？", candidates=[
                     s.business.transactions[k] for k in s.candidates])
             else:
-                located = result("need_details", "这笔转账是哪天的，或金额是多少？")
+                question = "这笔转账是哪天的，或金额是多少？"
+                if action == "refund":
+                    question = s.business.rules["explain"]["refund"] + question
+                located = result("need_details", question)
 
         if located and located["kind"] != "selected":
             if located["kind"] == "handoff":
@@ -160,6 +165,11 @@ class Conversation:
             answer = s.progress()
         elif action == "rules":
             answer = s.explain()
+        elif action == "refund":
+            eligibility = s.explain()
+            if eligibility["kind"] == "handoff":
+                return eligibility
+            answer = result("refund_rules", s.business.rules["explain"]["refund"] + eligibility["message"])
         else:
             return s.current()
 

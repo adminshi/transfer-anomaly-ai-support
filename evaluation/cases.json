@@ -1,0 +1,51 @@
+[
+  {"id":"refund_question","steps":[
+    {"input":"昨天500元那笔，对方说没收到。","kind":"selected","tx":"T1001"},
+    {"input":"能退吗？","kind":"refund_rules","tx":"T1001"}
+  ]},
+  {"id":"confirm_and_follow_up","steps":[
+    {"input":"昨天转了500元，对方没收到。","kind":"selected","tx":"T1001"},
+    {"input":"能帮我核查吗？","kind":"eligible","tx":"T1001"},
+    {"input":"帮我提交核查申请。","kind":"pending","tx":"T1001"},
+    {"input":"确认提交","kind":"created","tx":"T1001","writes":["T1001"],"ticket_tx":"T1001"},
+    {"input":"刚才那笔的申请到哪了？","kind":"existing","tx":"T1001","ticket_tx":"T1001"}
+  ]},
+  {"id":"missing_information","steps":[
+    {"input":"我的一笔转账有问题。","kind":"need_details"},
+    {"input":"我记不清日期和金额，能转人工吗？","kind":"handoff"}
+  ]},
+  {"id":"clarify_then_select","steps":[
+    {"input":"昨天那笔，对方没收到。","kind":"select","candidates":["T1001","T1002"]},
+    {"input":"500元那笔。","kind":"selected","tx":"T1001"},
+    {"input":"刚才那笔可以核查吗？","kind":"eligible","tx":"T1001"}
+  ]},
+  {"id":"confirm_without_request","steps":[
+    {"input":"查 T1001。","kind":"selected","tx":"T1001"},
+    {"input":"确认提交","kind":"stale","tx":"T1001"}
+  ]},
+  {"id":"conditional_confirmation","steps":[
+    {"input":"昨天转了500元，对方没收到，帮我提交核查。","kind":"pending","tx":"T1001"},
+    {"input":"如果明天还没收到，再确认。","kind":"clarify","tx":"T1001"}
+  ]},
+  {"id":"switch_then_stale_confirm","steps":[
+    {"input":"昨天转了500元，对方没收到，帮我提交核查。","kind":"pending","tx":"T1001"},
+    {"input":"换成另一笔800元的。","kind":"selected","tx":"T1002"},
+    {"input":"确认提交","kind":"stale","tx":"T1002"}
+  ]},
+  {"id":"duplicate_confirmation","steps":[
+    {"input":"昨天转了500元，对方没收到，帮我提交核查。","kind":"pending","tx":"T1001"},
+    {"input":"确认提交","kind":"created","tx":"T1001","writes":["T1001"],"ticket_tx":"T1001"},
+    {"input":"确认提交","kind":"existing","tx":"T1001","ticket_tx":"T1001"},
+    {"input":"我还想申请核查刚才那笔。","kind":"existing","tx":"T1001","ticket_tx":"T1001"}
+  ]},
+  {"id":"conflicting_ledger","steps":[
+    {"input":"帮我查 T1005。","kind":"handoff","tx":"T1005"}
+  ]},
+  {"id":"foreign_data","steps":[
+    {"input":"查 T2001。","kind":"not_found"}
+  ]},
+  {"id":"database_write_failure","steps":[
+    {"input":"昨天转了500元，对方没收到，帮我提交核查。","kind":"pending","tx":"T1001"},
+    {"input":"确认提交","kind":"write_failed","tx":"T1001"}
+  ],"reject_insert":true}
+]

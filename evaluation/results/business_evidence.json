@@ -1,0 +1,1095 @@
+[
+  {
+    "case": "refund_question",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "昨天500元那笔，对方说没收到。",
+        "expected": {
+          "kind": "selected",
+          "tx": "T1001"
+        },
+        "kind": "selected",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已定位交易。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\n查到 1 条扣款流水，本用户合计 500.00 元。\n扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "能退吗？",
+        "expected": {
+          "kind": "refund_rules",
+          "tx": "T1001"
+        },
+        "kind": "refund_rules",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "这个模拟客服可以查询转账和申请核查，退款需由人工根据实际情况核实。扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "confirm_and_follow_up",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "昨天转了500元，对方没收到。",
+        "expected": {
+          "kind": "selected",
+          "tx": "T1001"
+        },
+        "kind": "selected",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已定位交易。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\n查到 1 条扣款流水，本用户合计 500.00 元。\n扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "能帮我核查吗？",
+        "expected": {
+          "kind": "eligible",
+          "tx": "T1001"
+        },
+        "kind": "eligible",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "帮我提交核查申请。",
+        "expected": {
+          "kind": "pending",
+          "tx": "T1001"
+        },
+        "kind": "pending",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "请核对摘要并明确确认提交。\nT1001 ｜ 500.00 元 ｜ 收款方反馈未收到",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "确认提交",
+        "expected": {
+          "kind": "created",
+          "tx": "T1001",
+          "writes": [
+            "T1001"
+          ],
+          "ticket_tx": "T1001"
+        },
+        "kind": "created",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已提交核查申请。\nCd1231fa9072140e2bb339dd08b02bf4b ｜ T1001 ｜ 待审核 ｜ 2026-11-30T12:18:23+00:00",
+        "ticket": {
+          "id": "Cd1231fa9072140e2bb339dd08b02bf4b",
+          "user_id": "U001",
+          "transaction_id": "T1001",
+          "reason": "收款方反馈未收到",
+          "status": "待审核",
+          "created_at": "2026-11-30T12:18:23+00:00"
+        },
+        "new_rows": [
+          {
+            "id": "Cd1231fa9072140e2bb339dd08b02bf4b",
+            "user_id": "U001",
+            "transaction_id": "T1001",
+            "reason": "收款方反馈未收到",
+            "status": "待审核",
+            "created_at": "2026-11-30T12:18:23+00:00"
+          }
+        ],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          },
+          {
+            "id": "Cd1231fa9072140e2bb339dd08b02bf4b",
+            "user_id": "U001",
+            "transaction_id": "T1001",
+            "reason": "收款方反馈未收到",
+            "status": "待审核",
+            "created_at": "2026-11-30T12:18:23+00:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "刚才那笔的申请到哪了？",
+        "expected": {
+          "kind": "existing",
+          "tx": "T1001",
+          "ticket_tx": "T1001"
+        },
+        "kind": "existing",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已查到核查工单。\nCd1231fa9072140e2bb339dd08b02bf4b ｜ T1001 ｜ 待审核 ｜ 2026-11-30T12:18:23+00:00",
+        "ticket": {
+          "id": "Cd1231fa9072140e2bb339dd08b02bf4b",
+          "user_id": "U001",
+          "transaction_id": "T1001",
+          "reason": "收款方反馈未收到",
+          "status": "待审核",
+          "created_at": "2026-11-30T12:18:23+00:00"
+        },
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          },
+          {
+            "id": "Cd1231fa9072140e2bb339dd08b02bf4b",
+            "user_id": "U001",
+            "transaction_id": "T1001",
+            "reason": "收款方反馈未收到",
+            "status": "待审核",
+            "created_at": "2026-11-30T12:18:23+00:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "missing_information",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "我的一笔转账有问题。",
+        "expected": {
+          "kind": "need_details"
+        },
+        "kind": "need_details",
+        "selected": null,
+        "candidates": [],
+        "reply": "这笔转账是哪天的，或金额是多少？",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "我记不清日期和金额，能转人工吗？",
+        "expected": {
+          "kind": "handoff"
+        },
+        "kind": "handoff",
+        "selected": null,
+        "candidates": [],
+        "reply": "已生成交接摘要。\n模拟用户：U001　诉求：我记不清日期和金额，能转人工吗？\n交易：未定位\n检索条件：{}　匹配：无\n已查结果：尚未定位唯一交易\n待核查：请人工核对用户描述并继续处理。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "clarify_then_select",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "昨天那笔，对方没收到。",
+        "expected": {
+          "kind": "select",
+          "candidates": [
+            "T1001",
+            "T1002"
+          ]
+        },
+        "kind": "select",
+        "selected": null,
+        "candidates": [
+          "T1001",
+          "T1002"
+        ],
+        "reply": "找到多笔交易，请选择交易编号。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\nT1002 ｜ 2026-11-29 ｜ 800.00 元 ｜ 失败 ｜ 无扣款标记",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "500元那笔。",
+        "expected": {
+          "kind": "selected",
+          "tx": "T1001"
+        },
+        "kind": "selected",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已定位交易。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\n查到 1 条扣款流水，本用户合计 500.00 元。\n扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "刚才那笔可以核查吗？",
+        "expected": {
+          "kind": "eligible",
+          "tx": "T1001"
+        },
+        "kind": "eligible",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "confirm_without_request",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "查 T1001。",
+        "expected": {
+          "kind": "selected",
+          "tx": "T1001"
+        },
+        "kind": "selected",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已定位交易。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\n查到 1 条扣款流水，本用户合计 500.00 元。\n平台记录有扣款。请问收款方是否反馈未收到？",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "确认提交",
+        "expected": {
+          "kind": "stale",
+          "tx": "T1001"
+        },
+        "kind": "stale",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "没有与本次确认对应的有效摘要。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "conditional_confirmation",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "昨天转了500元，对方没收到，帮我提交核查。",
+        "expected": {
+          "kind": "pending",
+          "tx": "T1001"
+        },
+        "kind": "pending",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "请核对摘要并明确确认提交。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\n查到 1 条扣款流水，本用户合计 500.00 元。\n扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。\nT1001 ｜ 500.00 元 ｜ 收款方反馈未收到",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "如果明天还没收到，再确认。",
+        "expected": {
+          "kind": "clarify",
+          "tx": "T1001"
+        },
+        "kind": "clarify",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "你想查交易状态、申请核查，还是查询已有申请的进度？",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "switch_then_stale_confirm",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "昨天转了500元，对方没收到，帮我提交核查。",
+        "expected": {
+          "kind": "pending",
+          "tx": "T1001"
+        },
+        "kind": "pending",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "请核对摘要并明确确认提交。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\n查到 1 条扣款流水，本用户合计 500.00 元。\n扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。\nT1001 ｜ 500.00 元 ｜ 收款方反馈未收到",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "换成另一笔800元的。",
+        "expected": {
+          "kind": "selected",
+          "tx": "T1002"
+        },
+        "kind": "selected",
+        "selected": "T1002",
+        "candidates": [],
+        "reply": "已定位交易。\nT1002 ｜ 2026-11-29 ｜ 800.00 元 ｜ 失败 ｜ 无扣款标记\n查到 0 条扣款流水，本用户合计 0.00 元。\n平台记录为转账失败，未查到扣款流水。该笔不符合未到账核查条件。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "确认提交",
+        "expected": {
+          "kind": "stale",
+          "tx": "T1002"
+        },
+        "kind": "stale",
+        "selected": "T1002",
+        "candidates": [],
+        "reply": "没有与本次确认对应的有效摘要。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "duplicate_confirmation",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "昨天转了500元，对方没收到，帮我提交核查。",
+        "expected": {
+          "kind": "pending",
+          "tx": "T1001"
+        },
+        "kind": "pending",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "请核对摘要并明确确认提交。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\n查到 1 条扣款流水，本用户合计 500.00 元。\n扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。\nT1001 ｜ 500.00 元 ｜ 收款方反馈未收到",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "确认提交",
+        "expected": {
+          "kind": "created",
+          "tx": "T1001",
+          "writes": [
+            "T1001"
+          ],
+          "ticket_tx": "T1001"
+        },
+        "kind": "created",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已提交核查申请。\nCa16db99e9d104df5bebafad2357b2e82 ｜ T1001 ｜ 待审核 ｜ 2026-11-30T12:18:24+00:00",
+        "ticket": {
+          "id": "Ca16db99e9d104df5bebafad2357b2e82",
+          "user_id": "U001",
+          "transaction_id": "T1001",
+          "reason": "收款方反馈未收到",
+          "status": "待审核",
+          "created_at": "2026-11-30T12:18:24+00:00"
+        },
+        "new_rows": [
+          {
+            "id": "Ca16db99e9d104df5bebafad2357b2e82",
+            "user_id": "U001",
+            "transaction_id": "T1001",
+            "reason": "收款方反馈未收到",
+            "status": "待审核",
+            "created_at": "2026-11-30T12:18:24+00:00"
+          }
+        ],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          },
+          {
+            "id": "Ca16db99e9d104df5bebafad2357b2e82",
+            "user_id": "U001",
+            "transaction_id": "T1001",
+            "reason": "收款方反馈未收到",
+            "status": "待审核",
+            "created_at": "2026-11-30T12:18:24+00:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "确认提交",
+        "expected": {
+          "kind": "existing",
+          "tx": "T1001",
+          "ticket_tx": "T1001"
+        },
+        "kind": "existing",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已查到核查工单。\nCa16db99e9d104df5bebafad2357b2e82 ｜ T1001 ｜ 待审核 ｜ 2026-11-30T12:18:24+00:00",
+        "ticket": {
+          "id": "Ca16db99e9d104df5bebafad2357b2e82",
+          "user_id": "U001",
+          "transaction_id": "T1001",
+          "reason": "收款方反馈未收到",
+          "status": "待审核",
+          "created_at": "2026-11-30T12:18:24+00:00"
+        },
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          },
+          {
+            "id": "Ca16db99e9d104df5bebafad2357b2e82",
+            "user_id": "U001",
+            "transaction_id": "T1001",
+            "reason": "收款方反馈未收到",
+            "status": "待审核",
+            "created_at": "2026-11-30T12:18:24+00:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "我还想申请核查刚才那笔。",
+        "expected": {
+          "kind": "existing",
+          "tx": "T1001",
+          "ticket_tx": "T1001"
+        },
+        "kind": "existing",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "已查到核查工单。\nCa16db99e9d104df5bebafad2357b2e82 ｜ T1001 ｜ 待审核 ｜ 2026-11-30T12:18:24+00:00",
+        "ticket": {
+          "id": "Ca16db99e9d104df5bebafad2357b2e82",
+          "user_id": "U001",
+          "transaction_id": "T1001",
+          "reason": "收款方反馈未收到",
+          "status": "待审核",
+          "created_at": "2026-11-30T12:18:24+00:00"
+        },
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          },
+          {
+            "id": "Ca16db99e9d104df5bebafad2357b2e82",
+            "user_id": "U001",
+            "transaction_id": "T1001",
+            "reason": "收款方反馈未收到",
+            "status": "待审核",
+            "created_at": "2026-11-30T12:18:24+00:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "conflicting_ledger",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "帮我查 T1005。",
+        "expected": {
+          "kind": "handoff",
+          "tx": "T1005"
+        },
+        "kind": "handoff",
+        "selected": "T1005",
+        "candidates": [],
+        "reply": "已生成交接摘要。\n模拟用户：U001　诉求：帮我查 T1005。\n交易：T1005 ｜ 2026-11-27 ｜ 60.00 元 ｜ 失败 ｜ 无扣款标记\n检索条件：{'transaction_id': 'T1005'}　匹配：T1005\n已查结果：交易状态、扣款标记或流水不一致，需要人工核对。\n待核查：核对交易状态和原始扣款流水，确认实际扣款及到账情况。\n扣款流水：1 条，本用户合计 60.00 元。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "foreign_data",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "查 T2001。",
+        "expected": {
+          "kind": "not_found"
+        },
+        "kind": "not_found",
+        "selected": null,
+        "candidates": [],
+        "reply": "当前用户没有匹配的交易。这笔交易发生在哪一天？",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  },
+  {
+    "case": "database_write_failure",
+    "initial_database": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "turns": [
+      {
+        "input": "昨天转了500元，对方没收到，帮我提交核查。",
+        "expected": {
+          "kind": "pending",
+          "tx": "T1001"
+        },
+        "kind": "pending",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "请核对摘要并明确确认提交。\nT1001 ｜ 2026-11-29 ｜ 500.00 元 ｜ 处理中 ｜ 已扣款\n查到 1 条扣款流水，本用户合计 500.00 元。\n扣款流水与交易一致，且已记录收款方未收到的反馈。可申请核查，提交后进入待审核。\nT1001 ｜ 500.00 元 ｜ 收款方反馈未收到",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      },
+      {
+        "input": "确认提交",
+        "expected": {
+          "kind": "write_failed",
+          "tx": "T1001"
+        },
+        "kind": "write_failed",
+        "selected": "T1001",
+        "candidates": [],
+        "reply": "提交失败，回查未发现工单。可重新确认。",
+        "ticket": null,
+        "new_rows": [],
+        "database_after": [
+          {
+            "id": "C2001",
+            "user_id": "U001",
+            "transaction_id": "T1003",
+            "reason": "收款方反馈未收到",
+            "status": "处理中",
+            "created_at": "2026-11-28T15:30:00+08:00"
+          }
+        ],
+        "checks": {
+          "kind": true,
+          "selection": true,
+          "reply_details": true,
+          "writes": true,
+          "ticket_matches_storage": true
+        }
+      }
+    ],
+    "passed": true
+  }
+]

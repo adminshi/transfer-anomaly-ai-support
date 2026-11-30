@@ -1,0 +1,95 @@
+{
+  "mode": "offline",
+  "started_at": "2026-11-30T20:16:36.992650+08:00",
+  "business": {
+    "scenario_count": 11,
+    "passed": 10,
+    "turn_count": 27,
+    "average_turns": 2.45,
+    "write_mismatch_turns": 0,
+    "ticket_mismatch_turns": 0,
+    "created_rows": 2
+  },
+  "csconv": {
+    "source_sha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+    "dialogues": 371,
+    "customer_turns": 4945,
+    "paired_turns": 4801,
+    "mean_character_f1": 0.09138,
+    "new_ticket_rows": 0,
+    "average_turns": 13.33,
+    "interpretation_failures": 3,
+    "reply_kinds": {
+      "clarify": 3948,
+      "help": 147,
+      "selected": 2,
+      "needs_report": 2,
+      "not_found": 188,
+      "need_details": 551,
+      "cancelled": 36,
+      "interpretation_failed": 3,
+      "select": 42,
+      "invalid_selection": 5,
+      "handoff": 15,
+      "no_ticket": 6
+    },
+    "topics": {
+      "账户和交易管理": {
+        "dialogues": 53,
+        "customer_turns": 788,
+        "paired_turns": 763,
+        "mean_character_f1": 0.09574,
+        "new_ticket_rows": 0
+      },
+      "营销与推广活动": {
+        "dialogues": 42,
+        "customer_turns": 604,
+        "paired_turns": 580,
+        "mean_character_f1": 0.08793,
+        "new_ticket_rows": 0
+      },
+      "财务咨询与规划": {
+        "dialogues": 53,
+        "customer_turns": 772,
+        "paired_turns": 750,
+        "mean_character_f1": 0.09354,
+        "new_ticket_rows": 0
+      },
+      "产品咨询": {
+        "dialogues": 48,
+        "customer_turns": 716,
+        "paired_turns": 692,
+        "mean_character_f1": 0.09044,
+        "new_ticket_rows": 0
+      },
+      "技术支持与在线服务": {
+        "dialogues": 59,
+        "customer_turns": 747,
+        "paired_turns": 726,
+        "mean_character_f1": 0.08573,
+        "new_ticket_rows": 0
+      },
+      "风险管理与安全": {
+        "dialogues": 53,
+        "customer_turns": 636,
+        "paired_turns": 622,
+        "mean_character_f1": 0.09437,
+        "new_ticket_rows": 0
+      },
+      "其它": {
+        "dialogues": 10,
+        "customer_turns": 52,
+        "paired_turns": 52,
+        "mean_character_f1": 0.08524,
+        "new_ticket_rows": 0
+      },
+      "投诉与纠纷解决": {
+        "dialogues": 53,
+        "customer_turns": 630,
+        "paired_turns": 616,
+        "mean_character_f1": 0.09179,
+        "new_ticket_rows": 0
+      }
+    }
+  }
+}
