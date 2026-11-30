@@ -139,7 +139,7 @@ class Session:
         tx = self.business.transactions.get(self.tx_id)
         return tx if tx and tx["user_id"] == self.user_id else None
 
-    def find(self, *, transaction_id=None, date=None, amount_cents=None):
+    def find(self, *, transaction_id=None, date=None, amount_cents=None, exclude_id=None):
         self.clear_selection()
         self.lookup = {k: v for k, v in (("transaction_id", transaction_id), ("date", date),
                                         ("amount_cents", amount_cents)) if v is not None}
@@ -147,6 +147,7 @@ class Session:
             return result("need_details", "请提供交易编号或交易日期。")
         matches = [t for t in self.business.transactions.values()
                    if t["user_id"] == self.user_id
+                   and t["id"] != exclude_id
                    and (transaction_id is None or t["id"] == transaction_id)
                    and (date is None or t["date"] == date)
                    and (amount_cents is None or t["amount_cents"] == amount_cents)]
@@ -165,7 +166,12 @@ class Session:
         self.tx_id = tx_id
         self.candidates = [tx_id]
         self.pending = self.last_token = self.report = None
+        return self.current()
+
+    def current(self):
         tx = self._transaction()
+        if tx is None:
+            return result("need_transaction", "请先定位一笔交易。")
         rule = self.explain()
         if rule["kind"] == "handoff":
             return rule
