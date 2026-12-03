@@ -3,7 +3,7 @@ import re
 from dataclasses import replace
 
 from cli import display
-from language import CANCEL, CONFIRM, REFUND_QUESTION, SWITCH, Intent, ModelError
+from language import AMOUNT_ONLY, CONDITIONAL, CONFIRM, REFUND_QUESTION, SWITCH, Intent, ModelError, explicit_scope, stop_action
 from support import Session, result
 
 
@@ -11,6 +11,7 @@ class Conversation:
     def __init__(self, business, user_id):
         self.session = Session(business, user_id)
         self.turns = []
+        self.scope = "uncertain"
         self.awaiting_action = None
         self.awaiting_receipt = None
         self.exclude_id = None
@@ -24,7 +25,7 @@ class Conversation:
 
     def _context(self):
         s = self.session
-        return {"demo_date": s.business.demo_date, "current_transaction": s.tx_id,
+        return {"demo_date": s.business.demo_date, "scope": self.scope, "current_transaction": s.tx_id,
                 "lookup": s.lookup, "candidates": s.candidates, "reported": s.report,
                 "pending_transaction": s.pending["transaction_id"] if s.pending else None,
                 "awaiting_action": self.awaiting_action, "awaiting_receipt": self.awaiting_receipt}
@@ -38,6 +39,7 @@ class Conversation:
 
     def open_transaction(self, tx_id):
         self._clear_followup()
+        self.scope = "transfer"
         return self._record("询问交易 " + tx_id, self.session.find(transaction_id=tx_id))
 
     def choose(self, tx_id):
@@ -54,14 +56,36 @@ class Conversation:
         self._clear_followup()
         return self._record(text, self.session.cancel())
 
+    def _pause(self):
+        self._clear_followup()
+        self.session.cancel()
+        return result("paused", "已暂停并撤下确认摘要，未提交工单。你想只了解处理流程，还是稍后重新发起申请？")
+
+    def _resolve_scope(self, local, model):
+        if "out_of_scope" in (local, model):
+            self.scope = "out_of_scope"
+            self._clear_followup()
+            self.session.clear_selection()
+        elif local == "transfer" or (self.scope == "uncertain" and model == "transfer"):
+            self.scope = "transfer"
+
     def respond(self, text, interpreter):
         text = text.strip()
         s = self.session
         if CONFIRM.fullmatch(text):
             return self.confirm(s.pending["token"] if s.pending else s.last_token, text)
-        switching = bool(SWITCH.search(text))
-        if CANCEL.search(text) and not switching:
+        stop = stop_action(text)
+        if stop == "cancel":
             return self.cancel(text)
+        if stop == "pause" and (s.pending or self.awaiting_action == "apply"):
+            return self._record(text, self._pause())
+        switching = bool(SWITCH.search(text))
+        scope = explicit_scope(text, self.scope)
+        if scope == "out_of_scope":
+            self._resolve_scope(scope, "uncertain")
+            return self._record(text, self._outside_scope())
+        if self.scope == "out_of_scope" and AMOUNT_ONLY.fullmatch(text):
+            return self._record(text, self._outside_scope())
         try:
             plan = interpreter.interpret(text, self._context(), self._history())
             # 明确输入的单一编号优先于模型提取值，避免把编号的一位数字看错。
@@ -70,12 +94,14 @@ class Conversation:
                 plan = replace(plan, transaction_id=ids[0].upper(), choice=None)
             elif plan.transaction_id and plan.transaction_id not in text.upper():
                 plan = replace(plan, transaction_id=None)
-            if plan.action in ("apply", "confirm") and re.search(r"如果|要是|假如|等到", text):
+            if plan.action in ("apply", "confirm", "cancel") and CONDITIONAL.search(text):
                 plan = replace(plan, action="clarify")
             elif plan.action in ("apply", "confirm", "rules", "lookup") and REFUND_QUESTION.search(text):
                 plan = replace(plan, action="refund")
             elif plan.action == "apply" and re.search(r"能不能|能否|可以.*[吗么]|能.*[吗么]", text):
                 plan = replace(plan, action="rules")
+            model_scope = "uncertain" if AMOUNT_ONLY.fullmatch(text) else plan.scope
+            self._resolve_scope(scope, model_scope)
             answer = self._execute(plan, text, switching=switching)
         except (ModelError, ValueError) as exc:
             # 无法判定新输入是否改口时，让旧摘要失效。
@@ -88,6 +114,10 @@ class Conversation:
             answer = result("interpretation_failed", message + " 本轮没有提交申请。")
         return self._record(text, answer)
 
+    @staticmethod
+    def _outside_scope():
+        return result("out_of_scope", "这项业务超出转账核查范围。如果要查转账，请说明是哪一笔转账。")
+
     def _execute(self, plan, text, switching=False):
         s = self.session
         if switching or plan.switch:
@@ -98,6 +128,10 @@ class Conversation:
         if plan.action == "cancel":
             self._clear_followup()
             return s.cancel()
+        if plan.action == "pause":
+            return self._pause()
+        if self.scope == "out_of_scope":
+            return self._outside_scope()
         if plan.action == "progress" and plan.ticket_id:
             answer = s.progress(plan.ticket_id)
             if "ticket" in answer and answer["ticket"]["transaction_id"] != s.tx_id:
@@ -109,13 +143,24 @@ class Conversation:
             if not (plan.transaction_id or plan.day or plan.amount_cents):
                 return s.handoff(description=text)
         if plan.action == "confirm":
-            if plan.transaction_id or plan.amount_cents or plan.day or plan.choice:
-                s.cancel()
+            if s.pending or self.awaiting_action == "apply":
+                return self._pause()
             return result("clarify", "如要办理，请核对当前摘要，点击确认按钮或单独回复“确认提交”。")
         if plan.action == "help":
             return result("help", "可以告诉我转账日期和金额，或提供交易编号。我可以查交易、解释核查条件和查询工单。")
         if plan.action == "clarify":
+            if s.pending or self.awaiting_action == "apply":
+                if CONDITIONAL.search(text):
+                    return {**self._pause(), "kind": "clarify"}
+                return self._pause()
             return result("clarify", "你想查交易状态、申请核查，还是查询已有申请的进度？")
+        if self.scope == "uncertain":
+            if plan.action == "handoff":
+                return s.handoff(description=text)
+            question = "请问你要查的是一笔转账，还是信用卡还款等其他业务？"
+            if plan.action == "refund":
+                question = s.business.rules["explain"]["refund"] + question
+            return result("need_details", question)
 
         action = self.awaiting_action if plan.action == "lookup" and self.awaiting_action else plan.action
         receipt = plan.receipt or self.awaiting_receipt

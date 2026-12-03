@@ -1,0 +1,74 @@
+{
+  "mode": "offline",
+  "started_at": "2026-12-03T21:15:53.285851+08:00",
+  "business": {
+    "scenario_count": 11,
+    "passed": 11,
+    "turn_count": 27,
+    "average_turns": 2.45,
+    "write_mismatch_turns": 0,
+    "ticket_mismatch_turns": 0,
+    "created_rows": 2,
+    "mean_turn_ms": 3.775,
+    "median_turn_ms": 0.724
+  },
+  "csconv": {
+    "source_sha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+    "dialogues": 5,
+    "customer_turns": 26,
+    "paired_turns": 26,
+    "mean_character_f1": 0.10466,
+    "new_ticket_rows": 0,
+    "average_turns": 5.2,
+    "interpretation_failures": 0,
+    "reply_kinds": {
+      "clarify": 8,
+      "out_of_scope": 11,
+      "need_details": 7
+    },
+    "scopes": {
+      "uncertain": 10,
+      "out_of_scope": 11,
+      "transfer": 5
+    },
+    "windows": {
+      "1": 8,
+      "17": 10,
+      "140": 16,
+      "290": 6,
+      "346": 12
+    },
+    "mean_turn_ms": 0.149,
+    "median_turn_ms": 0.132,
+    "topics": {
+      "账户和交易管理": {
+        "dialogues": 2,
+        "customer_turns": 9,
+        "paired_turns": 9,
+        "mean_character_f1": 0.13628,
+        "new_ticket_rows": 0
+      },
+      "财务咨询与规划": {
+        "dialogues": 1,
+        "customer_turns": 8,
+        "paired_turns": 8,
+        "mean_character_f1": 0.08845,
+        "new_ticket_rows": 0
+      },
+      "技术支持与在线服务": {
+        "dialogues": 1,
+        "customer_turns": 3,
+        "paired_turns": 3,
+        "mean_character_f1": 0.064,
+        "new_ticket_rows": 0
+      },
+      "风险管理与安全": {
+        "dialogues": 1,
+        "customer_turns": 6,
+        "paired_turns": 6,
+        "mean_character_f1": 0.09917,
+        "new_ticket_rows": 0
+      }
+    }
+  }
+}

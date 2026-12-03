@@ -80,7 +80,7 @@ python cli.py
 
 ## 验收记录
 
-最新评估已回放 CSConv 全部 371 组，并通过 11 个独立的模拟业务场景。逐轮数据库证据、对话失败样例和复跑方法见[评估报告](evaluation/REPORT.md)。
+最新验收复跑了 11 个模拟业务场景和 CSConv 的 5 组片段。网页截图、数据库证据和复跑方法见[评估报告](evaluation/REPORT.md)和[交付 PDF](output/pdf/transfer-support-report.pdf)。
 
 使用安装了网页依赖的虚拟环境运行全套测试。
 
@@ -88,7 +88,7 @@ python cli.py
 .\.local\venv\Scripts\python.exe -m unittest -v
 ```
 
-接入网页后，27 项测试全部通过，包括 15 项业务测试、9 项多轮与接口测试、3 项 Streamlit 网页测试。网页测试从聊天输入框开始，实际点击候选交易和确认按钮，并核对临时 SQLite 中的工单数和编号。DeepSeek 模式的自动测试使用模拟 HTTP 响应检查上下文传递、结构化解析和异常处理。本次验收环境未配置真实模型密钥。
+当前 **30 项测试全部通过**，包括 15 项业务测试、10 项多轮与接口测试、5 项 Streamlit 网页测试。网页测试检查确认、明确停办、含糊改口和超范围业务的状态与 SQLite 工单。DeepSeek 接口测试使用模拟 HTTP 响应，真实 API 对照待配置密钥。
 
 2026-11-30 在 Windows、Python 3.10.11 上实际运行了 [15 项自动测试](test_support.py)，全部通过。另用三个独立的控制台进程打开同一个临时 SQLite 文件，得到以下结果。
 

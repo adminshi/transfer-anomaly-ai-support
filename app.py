@@ -22,8 +22,11 @@ if "business" not in st.session_state:
 business = st.session_state.business
 
 
-def card(answer):
-    st.write(answer["message"])
+def card(answer, pending_token):
+    summary = answer.get("summary")
+    closed = bool(summary and summary["token"] != pending_token)
+    message = f'此前为 {summary["transaction_id"]} 生成的确认摘要已关闭。' if closed else answer["message"]
+    st.write(message)
     if "transaction" in answer:
         tx, ledger = answer["transaction"], answer["evidence"]
         with st.container(border=True):
@@ -36,12 +39,11 @@ def card(answer):
             st.write(answer["next_step"])
     for tx in answer.get("candidates", []):
         st.text(describe(tx))
-    if "summary" in answer:
-        item = answer["summary"]
+    if summary and not closed:
         with st.container(border=True):
             st.caption("核查申请摘要")
-            st.write(f'{item["transaction_id"]}　·　{yuan(item["amount_cents"])}')
-            st.write(item["reason"])
+            st.write(f'{summary["transaction_id"]}　·　{yuan(summary["amount_cents"])}')
+            st.write(summary["reason"])
     if "ticket" in answer:
         ticket = answer["ticket"]
         with st.container(border=True):
@@ -106,13 +108,14 @@ if not chat.turns:
                 chat.respond(example, interpreter)
             st.rerun()
 
+session = chat.session
+pending_token = session.pending["token"] if session.pending else None
 for text, answer in chat.turns:
     with st.chat_message("user"):
         st.text(text)
     with st.chat_message("assistant"):
-        card(answer)
+        card(answer, pending_token)
 
-session = chat.session
 if not session.tx_id and len(session.candidates) > 1:
     for tx_id in session.candidates:
         st.button("选择 " + tx_id, key="choose_" + tx_id, on_click=chat.choose, args=(tx_id,))

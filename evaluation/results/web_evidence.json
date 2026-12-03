@@ -1,0 +1,56 @@
+[
+  {
+    "case": "confirm",
+    "before": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "after": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      },
+      {
+        "id": "C7687eec0091b4929a1b4483feafbb248",
+        "user_id": "U001",
+        "transaction_id": "T1001",
+        "reason": "收款方反馈未收到",
+        "status": "待审核",
+        "created_at": "2026-12-03T13:16:58+00:00"
+      }
+    ]
+  },
+  {
+    "case": "withdraw",
+    "before": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ],
+    "after": [
+      {
+        "id": "C2001",
+        "user_id": "U001",
+        "transaction_id": "T1003",
+        "reason": "收款方反馈未收到",
+        "status": "处理中",
+        "created_at": "2026-11-28T15:30:00+08:00"
+      }
+    ]
+  }
+]

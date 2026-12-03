@@ -70,6 +70,44 @@ class WebTests(unittest.TestCase):
         self.assertTrue(any(w.label == "DeepSeek API Key" for w in self.app.text_input))
         self.assertEqual(self.count(), 0)
 
+    def test_stop_and_uncertainty_remove_confirmation_without_touching_tickets(self):
+        def rows():
+            with closing(sqlite3.connect(self.path)) as db:
+                return db.execute("SELECT * FROM tickets ORDER BY id").fetchall()
+
+        initial = rows()
+        self.send("昨天转了500元，对方没收到")
+        for phrase, kind in (("我不想申请核查了", "cancelled"),
+                             ("先不办了，我再问下家里人", "cancelled"),
+                             ("我再问下家里人", "paused")):
+            with self.subTest(phrase=phrase):
+                self.assertEqual(self.send("帮我申请核查")["kind"], "pending")
+                self.assertIn("确认提交", [b.label for b in self.app.button])
+                self.assertEqual(rows(), initial)
+                answer = self.send(phrase)
+                self.assertEqual(answer["kind"], kind)
+                if kind == "paused":
+                    self.assertIn("？", answer["message"])
+                self.assertNotIn("确认提交", [b.label for b in self.app.button])
+                self.assertIsNone(self.app.session_state["chat"].session.pending)
+                self.assertEqual(self.send("确认提交")["kind"], "stale")
+                self.assertEqual(rows(), initial)
+
+    def test_scope_blocks_amount_search_until_transfer_is_explicit(self):
+        answer = self.send("500 元")
+        self.assertEqual(answer["kind"], "need_details")
+        self.send("昨天转了500元，对方没收到，帮我申请核查")
+        self.assertIn("确认提交", [b.label for b in self.app.button])
+        for phrase in ("我说的是还信用卡，500 元那笔", "500 元", "那笔还没到账"):
+            self.assertEqual(self.send(phrase)["kind"], "out_of_scope")
+            chat = self.app.session_state["chat"]
+            self.assertIsNone(chat.session.tx_id)
+            self.assertEqual(chat.session.lookup, {})
+            self.assertNotIn("确认提交", [b.label for b in self.app.button])
+        self.assertEqual(self.send("确认提交")["kind"], "stale")
+        self.assertEqual(self.count(), 0)
+        self.assertEqual(self.send("现在查昨天那笔500元转账")["transaction"]["id"], "T1001")
+
     def test_deepseek_mode_through_web_with_simulated_api(self):
         self.app.radio[0].set_value("DeepSeek").run()
         self.app.text_input[0].set_value("dummy-for-local-test").run()
