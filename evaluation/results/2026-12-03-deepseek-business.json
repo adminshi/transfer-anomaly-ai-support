@@ -1,0 +1,16 @@
+{
+  "mode": "deepseek",
+  "started_at": "2026-12-03T21:30:00.114820+08:00",
+  "model": "deepseek-flash",
+  "business": {
+    "scenario_count": 11,
+    "passed": 10,
+    "turn_count": 27,
+    "average_turns": 2.45,
+    "write_mismatch_turns": 0,
+    "ticket_mismatch_turns": 0,
+    "created_rows": 2,
+    "mean_turn_ms": 3965.227,
+    "median_turn_ms": 5057.837
+  }
+}

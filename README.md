@@ -88,7 +88,7 @@ python cli.py
 .\.local\venv\Scripts\python.exe -m unittest -v
 ```
 
-当前 **30 项测试全部通过**，包括 15 项业务测试、10 项多轮与接口测试、5 项 Streamlit 网页测试。网页测试检查确认、明确停办、含糊改口和超范围业务的状态与 SQLite 工单。DeepSeek 接口测试使用模拟 HTTP 响应，真实 API 对照待配置密钥。
+当前 **30 项测试全部通过**，包括 15 项业务测试、10 项多轮与接口测试、5 项 Streamlit 网页测试。网页测试检查确认、明确停办、含糊改口和超范围业务的状态与 SQLite 工单。自动化接口测试使用模拟 HTTP 响应。真实 DeepSeek 联调结果另记在[评估报告](evaluation/REPORT.md)。
 
 2026-11-30 在 Windows、Python 3.10.11 上实际运行了 [15 项自动测试](test_support.py)，全部通过。另用三个独立的控制台进程打开同一个临时 SQLite 文件，得到以下结果。
 
